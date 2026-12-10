@@ -1,12 +1,17 @@
 # 🎓 AcadPulse — College Faculty & Workload Management System
 
+[![Live on Vercel](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://acadpulse-nine.vercel.app)
+[![GitHub Pages](https://img.shields.io/badge/Mirror-GitHub_Pages-222222?style=for-the-badge&logo=github&logoColor=white)](https://ayushkulkarni2021-debug.github.io/AcadPulse/)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](#)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](#)
+[![JavaScript](https://img.shields.io/badge/JavaScript_ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](#)
+
 > **Centralized Academic ERP for Faculty Profiles, Real-Time Workload Balancing & Clash-Free Timetable Scheduling.**
 
-[![HTML5](https://img.shields.io/badge/HTML5-Semantic_UI-E34F26?style=for-the-badge&logo=html5&logoColor=white)](#)
-[![CSS3](https://img.shields.io/badge/CSS3-Grid_%26_Flexbox-1572B6?style=for-the-badge&logo=css3&logoColor=white)](#)
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B_Vanilla-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](#)
-[![Storage](https://img.shields.io/badge/Persistence-LocalStorage_API-10B981?style=for-the-badge)](#)
-[![Status](https://img.shields.io/badge/Build-Zero_Dependency-6366F1?style=for-the-badge)](#)
+## 🌐 Live Deployments
+
+* **Primary Production (Vercel):** [https://acadpulse-nine.vercel.app](https://acadpulse-nine.vercel.app)
+* **Secondary Mirror (GitHub Pages):** [https://ayushkulkarni2021-debug.github.io/AcadPulse/](https://ayushkulkarni2021-debug.github.io/AcadPulse/)
 
 ---
 
@@ -59,11 +64,11 @@ Academic institutions routinely face four critical bottlenecks when managing tea
 ## 🗂️ Project Structure
 
 ```text
-faculty-management-system/
+AcadPulse/
 ├── index.html      # Semantic layout, navigation shell, views, and modals
 ├── style.css       # Custom CSS variables, responsive grids, status badges, and timetable UI
 ├── app.js          # State store, workload calculator, clash guard engine, and CSV exporter
-└── README.md       # Project documentation and setup guide
+└── README.md       # Project documentation, live links, and setup guide
 ```
 
 ---
@@ -77,23 +82,24 @@ faculty-management-system/
 | **Logic & State** | Vanilla JavaScript (ES6+) | Reactive DOM rendering, workload threshold engine, and clash detection |
 | **Storage** | Browser `localStorage` | Client-side data persistence with zero backend setup required |
 | **Typography** | Google Fonts (`Inter`) | Clean, legible geometric UI typography |
+| **Hosting** | Vercel & GitHub Pages | Continuous static hosting with instant HTTPS delivery |
 
 ---
 
-## 🚀 Getting Started
+## 🚀 Getting Started Locally
 
 No `npm install`, build tools, or backend servers are required.
 
-### Option 1: Direct Browser Launch
-1. Clone or download the project folder:
+### Option 1: Clone & Launch in Browser
+1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/acadpulse-faculty-management.git
+   git clone https://github.com/ayushkulkarni2021-debug/AcadPulse.git
    cd AcadPulse
    ```
 2. Double-click `index.html` to launch the application in **Chrome**, **Edge**, or **Firefox**.
 
 ### Option 2: VS Code Live Server
-1. Open the `faculty-management-system` folder in **Visual Studio Code**.
+1. Open the `AcadPulse` folder in **Visual Studio Code**.
 2. Right-click `index.html` and choose **Open with Live Server**.
 
 ---
@@ -112,9 +118,3 @@ No `npm install`, build tools, or backend servers are required.
 * **Role-Based Access Control (RBAC):** Separate Dean, HOD, and Faculty login portals.
 * **AI Auto-Scheduler:** Automated timetable generation using constraint satisfaction algorithms.
 * **Leave & Substitution Tracker:** One-click substitute faculty assignment when an instructor is on leave.
-
----
-
-<p align="center">
-  Built with ❤️ for the Web Application Development Hackathon
-</p>
