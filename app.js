@@ -1,3 +1,32 @@
+// SUPABASE CONFIGURATION
+
+const SUPABASE_URL = "https://yacskxsxripbijftlqem.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_zh15nZjzrA211DsedDoBYw_O6CYu1Td";
+
+const db = supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+
+console.log("AcadPulse Supabase initialized!");
+
+async function testSupabaseConnection() {
+    const { data, error } = await db
+        .from("faculty")
+        .select("*");
+
+    if (error) {
+        console.error("Supabase connection failed:", error.message);
+    } else {
+        console.log("Supabase connected successfully!");
+        console.log("Faculty records:", data);
+    }
+}
+
+testSupabaseConnection();
+
 const STORAGE_KEY = "acadpulse_fms_v1";
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
