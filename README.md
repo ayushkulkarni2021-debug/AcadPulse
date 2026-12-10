@@ -88,7 +88,7 @@ No `npm install`, build tools, or backend servers are required.
 1. Clone or download the project folder:
    ```bash
    git clone https://github.com/your-username/acadpulse-faculty-management.git
-   cd acadpulse-faculty-management
+   cd AcadPulse
    ```
 2. Double-click `index.html` to launch the application in **Chrome**, **Edge**, or **Firefox**.
 
