@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AcadPulse | College Faculty Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">AP</div>
+        <div>
+          <h1>AcadPulse</h1>
+          <span>Faculty &amp; Workload ERP</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-dot"></span> Dashboard &amp; Analytics
+        </button>
+        <button class="nav-item" data-view="faculty">
+          <span class="nav-dot"></span> Faculty Directory
+        </button>
+        <button class="nav-item" data-view="subjects">
+          <span class="nav-dot"></span> Subjects &amp; Allocation
+        </button>
+        <button class="nav-item" data-view="timetable">
+          <span class="nav-dot"></span> Timetable &amp; Clash Check
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="semester-badge">
+          <small>ACADEMIC TERM</small>
+          <strong>Odd Sem • 2026–27</strong>
+        </div>
+        <button id="resetDemoBtn" class="btn btn-ghost btn-sm" title="Restore initial hackathon demo dataset">
+          Reset Demo Data
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">Dashboard &amp; Workload Analytics</h2>
+          <p id="pageSubtitle">Centralized overview of faculty capacity, subject allocation, and schedule health.</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="exportCsvBtn" class="btn btn-secondary">Export Workload CSV</button>
+          <button id="quickAddFacultyBtn" class="btn btn-primary">+ Add Faculty</button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: DASHBOARD -->
+      <section id="view-dashboard" class="view-section active">
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="dashboard-split">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Department Teaching Load</h3>
+                <p class="muted">Allocated weekly contact hours vs. safe threshold (18 hrs/faculty)</p>
+              </div>
+            </div>
+            <div id="deptChartContainer" class="dept-bars"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Live Compliance &amp; Audit Alerts</h3>
+                <p class="muted">Automated overload &amp; unassigned course detection</p>
+              </div>
+            </div>
+            <div id="auditAlertsList" class="alerts-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Faculty Workload Utilization Matrix</h3>
+              <p class="muted">Click any faculty row to inspect profile, subjects, and weekly slots</p>
+            </div>
+            <span class="legend">
+              <i class="dot ok"></i> Optimal (10–18h)
+              <i class="dot low"></i> Underloaded (&lt;10h)
+              <i class="dot high"></i> Overloaded (&gt;18h)
+            </span>
+          </div>
+          <div id="workloadMatrix" class="workload-matrix"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: FACULTY DIRECTORY -->
+      <section id="view-faculty" class="view-section">
+        <div class="toolbar card">
+          <input type="text" id="facultySearch" class="input" placeholder="Search by name, Employee ID, or specialization..." />
+          <select id="facultyDeptFilter" class="select">
+            <option value="ALL">All Departments</option>
+            <option value="CSE">Computer Science (CSE)</option>
+            <option value="ECE">Electronics (ECE)</option>
+            <option value="MECH">Mechanical (MECH)</option>
+            <option value="MATH">Applied Sciences &amp; Math</option>
+          </select>
+          <select id="facultyLoadFilter" class="select">
+            <option value="ALL">All Workload States</option>
+            <option value="OVERLOAD">Overloaded (&gt;18 hrs)</option>
+            <option value="OPTIMAL">Optimal (10–18 hrs)</option>
+            <option value="UNDERLOAD">Underloaded (&lt;10 hrs)</option>
+          </select>
+          <button id="addFacultyBtn2" class="btn btn-primary">+ New Profile</button>
+        </div>
+
+        <div id="facultyCardsGrid" class="faculty-grid"></div>
+      </section>
+
+      <!-- VIEW 3: SUBJECTS & ALLOCATION -->
+      <section id="view-subjects" class="view-section">
+        <div class="toolbar card">
+          <input type="text" id="subjectSearch" class="input" placeholder="Search subject code or title..." />
+          <select id="subjectDeptFilter" class="select">
+            <option value="ALL">All Departments</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="MECH">MECH</option>
+            <option value="MATH">MATH</option>
+          </select>
+          <button id="openAddSubjectModal" class="btn btn-primary">+ Add Subject</button>
+        </div>
+
+        <div class="card table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Subject Name</th>
+                <th>Dept &amp; Sem</th>
+                <th>Type</th>
+                <th>Weekly Hrs</th>
+                <th>Assigned Faculty</th>
+                <th>Load Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="subjectsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW 4: TIMETABLE & CLASH CHECK -->
+      <section id="view-timetable" class="view-section">
+        <div class="toolbar card">
+          <select id="ttFilterMode" class="select">
+            <option value="MASTER">Master College Timetable</option>
+            <option value="FACULTY">Filter by Faculty Member</option>
+            <option value="DEPT">Filter by Department</option>
+          </select>
+          <select id="ttSubFilter" class="select hidden"></select>
+          <button id="openAddSlotModal" class="btn btn-primary">+ Schedule Class Slot</button>
+        </div>
+
+        <div class="card table-wrapper">
+          <div id="timetableGrid" class="timetable-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: ADD / EDIT FACULTY -->
+  <div id="facultyModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="facultyModalTitle">Add Faculty Profile</h3>
+        <button class="close-btn" data-close="facultyModal">&times;</button>
+      </div>
+      <form id="facultyForm" class="modal-body">
+        <input type="hidden" id="facId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="facName" class="input" required placeholder="e.g., Dr. Ananya Deshmukh" />
+          </div>
+          <div class="form-group">
+            <label>Employee ID *</label>
+            <input type="text" id="facEmpId" class="input" required placeholder="e.g., FAC-109" />
+          </div>
+          <div class="form-group">
+            <label>Department *</label>
+            <select id="facDept" class="select">
+              <option value="CSE">CSE</option>
+              <option value="ECE">ECE</option>
+              <option value="MECH">MECH</option>
+              <option value="MATH">MATH</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Designation *</label>
+            <select id="facRole" class="select">
+              <option value="Professor">Professor</option>
+              <option value="Associate Professor">Associate Professor</option>
+              <option value="Assistant Professor">Assistant Professor</option>
+              <option value="Lab Instructor">Lab Instructor</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" id="facEmail" class="input" required placeholder="name@college.edu" />
+          </div>
+          <div class="form-group">
+            <label>Max Weekly Capacity (Hrs) *</label>
+            <input type="number" id="facMaxHrs" class="input" value="18" min="6" max="30" required />
+          </div>
+          <div class="form-group full-width">
+            <label>Primary Specialization *</label>
+            <input type="text" id="facSpec" class="input" required placeholder="e.g., Machine Learning, Cloud Computing" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="facultyModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Faculty Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD SUBJECT -->
+  <div id="subjectModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add New Subject</h3>
+        <button class="close-btn" data-close="subjectModal">&times;</button>
+      </div>
+      <form id="subjectForm" class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Course Code *</label>
+            <input type="text" id="subCode" class="input" required placeholder="e.g., CS604" />
+          </div>
+          <div class="form-group">
+            <label>Subject Title *</label>
+            <input type="text" id="subName" class="input" required placeholder="e.g., Distributed Systems" />
+          </div>
+          <div class="form-group">
+            <label>Department *</label>
+            <select id="subDept" class="select">
+              <option value="CSE">CSE</option>
+              <option value="ECE">ECE</option>
+              <option value="MECH">MECH</option>
+              <option value="MATH">MATH</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Semester *</label>
+            <select id="subSem" class="select">
+              <option value="Sem 1">Sem 1</option>
+              <option value="Sem 3">Sem 3</option>
+              <option value="Sem 5" selected>Sem 5</option>
+              <option value="Sem 7">Sem 7</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Course Type *</label>
+            <select id="subType" class="select">
+              <option value="Theory">Theory</option>
+              <option value="Lab">Practical Lab</option>
+              <option value="Elective">Elective</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Weekly Hours *</label>
+            <input type="number" id="subHours" class="input" value="4" min="1" max="8" required />
+          </div>
+          <div class="form-group full-width">
+            <label>Assign Faculty (Optional)</label>
+            <select id="subFaculty" class="select"></select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="subjectModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Subject</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD TIMETABLE SLOT -->
+  <div id="slotModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Schedule Class Slot (With Live Clash Guard)</h3>
+        <button class="close-btn" data-close="slotModal">&times;</button>
+      </div>
+      <form id="slotForm" class="modal-body">
+        <div id="clashErrorBanner" class="clash-banner hidden"></div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Day of Week *</label>
+            <select id="slotDay" class="select">
+              <option value="Mon">Monday</option>
+              <option value="Tue">Tuesday</option>
+              <option value="Wed">Wednesday</option>
+              <option value="Thu">Thursday</option>
+              <option value="Fri">Friday</option>
+              <option value="Sat">Saturday</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Time Slot *</label>
+            <select id="slotTime" class="select">
+              <option value="09:00 - 10:00">09:00 - 10:00</option>
+              <option value="10:00 - 11:00">10:00 - 11:00</option>
+              <option value="11:15 - 12:15">11:15 - 12:15</option>
+              <option value="12:15 - 01:15">12:15 - 01:15</option>
+              <option value="02:00 - 04:00">02:00 - 04:00 (Lab)</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label>Subject (Only Assigned Subjects Shown) *</label>
+            <select id="slotSubject" class="select" required></select>
+          </div>
+          <div class="form-group full-width">
+            <label>Room / Lab Number *</label>
+            <input type="text" id="slotRoom" class="input" required placeholder="e.g., LH-204 or AI-Lab-2" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="slotModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Verify &amp; Add Slot</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: FACULTY DETAIL INSPECTOR -->
+  <div id="profileModal" class="modal-backdrop hidden">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="profileModalTitle">Faculty Profile &amp; Workload Breakdown</h3>
+        <button class="close-btn" data-close="profileModal">&times;</button>
+      </div>
+      <div id="profileModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
